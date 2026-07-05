@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg: #000000;
+  --color-fg: #ededed;
+  --color-fg-dim: #8a8a8a;
+  --color-accent: #ff462f;
+  --color-accent-dim: #ff462f33;
+  --color-line: #2a2a2a;
+}
+
+@theme inline {
+  --color-bg: var(--color-bg);
+  --color-fg: var(--color-fg);
+  --color-fg-dim: var(--color-fg-dim);
+  --color-accent: var(--color-accent);
+  --color-line: var(--color-line);
+  --font-vcr: var(--font-vcr);
+  --font-chaumont: var(--font-chaumont);
+}
+
+html,
+body {
+  background: var(--color-bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-vcr), ui-monospace, monospace;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #000;
+}
+
+a {
+  color: inherit;
+}
+
+/* Custom scrollbar to keep the dark, cinematic tone */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
