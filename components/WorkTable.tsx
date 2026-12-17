@@ -6,7 +6,11 @@ import TypeFilterHeader from "./TypeFilterHeader";
 import VideoPreview from "./VideoPreview";
 
 const ROW_GRID =
-  "grid grid-cols-[2.2fr_1.4fr_1.4fr_1fr] sm:grid-cols-[2.4fr_1.3fr_1.3fr_0.9fr] items-center gap-4";
+  "grid grid-cols-[1.8fr_1.2fr_0.8fr] items-center sm:grid-cols-[2.4fr_1.3fr_1.3fr_0.9fr]";
+const LABEL =
+  "text-[11px] tracking-[0.1em] text-[#ededed] sm:text-xs";
+const VALUE =
+  "text-[11px] tracking-[0.1em] text-[#ededed]/80 sm:text-xs";
 
 function projectHref(project: Project) {
   if (project.externalUrl) return project.externalUrl;
@@ -44,14 +48,24 @@ export default function WorkTable() {
   }
 
   return (
-    <div className="relative mx-auto w-full max-w-6xl px-6 pb-24">
+    <div className="relative w-full pb-24 font-[family-name:var(--font-shippori)]">
+      <div className="flex justify-end px-4 pb-5 sm:px-5">
+        <a
+          href="/api/work/export"
+          download="alison-grasso-all-work.xlsx"
+          className={`${VALUE} transition-opacity hover:text-[#ededed]`}
+        >
+          Download spreadsheet
+        </a>
+      </div>
+
       <div
-        className={`${ROW_GRID} border-b border-line pb-3 text-[11px] sm:text-xs tracking-[0.15em] text-[#8a8a8a]`}
+        className={`${ROW_GRID} border-y border-[#ededed]/25 bg-black ${LABEL}`}
       >
-        <span>TITLE</span>
-        <span>CLIENT</span>
-        <span className="hidden sm:inline">DIRECTOR</span>
-        <span className="flex justify-end sm:justify-start">
+        <span className="px-4 py-4 sm:px-5">TITLE</span>
+        <span className="px-4 py-4 sm:px-5">CLIENT</span>
+        <span className="hidden px-5 py-4 sm:inline">DIRECTOR</span>
+        <span className="flex justify-end px-4 py-4 sm:justify-start sm:px-5">
           <TypeFilterHeader
             types={projectTypes}
             active={activeType}
@@ -79,31 +93,28 @@ export default function WorkTable() {
               onMouseEnter={(e: React.MouseEvent) =>
                 handleRowMouseMove(e, project.id)
               }
-              className={`${ROW_GRID} group relative cursor-pointer border-b border-line/70 py-3.5 text-sm sm:text-[15px] transition-colors ${
-                isHovered ? "bg-accent/10" : "hover:bg-white/[0.03]"
+              className={`${ROW_GRID} group relative block cursor-pointer border-b border-[#ededed]/15 bg-black ${VALUE} transition-colors ${
+                isHovered
+                  ? "text-[#ededed]"
+                  : ""
               }`}
             >
-              <span
-                className={`truncate pr-2 transition-colors ${
-                  isHovered ? "text-accent" : "text-[#ededed]"
-                }`}
-              >
+              <span className="truncate px-4 py-4 pr-2 text-[#ededed] sm:px-5">
                 {project.title}
               </span>
-              <span className="truncate pr-2 text-[#ededed]/75">
+              <span className="truncate px-4 py-4 pr-2 sm:px-5">
                 {project.client}
               </span>
-              <span className="hidden truncate pr-2 text-[#ededed]/75 sm:inline">
+              <span className="hidden truncate px-5 py-4 pr-2 sm:inline">
                 {project.director}
               </span>
-              <span className="truncate text-[#ededed]/55 text-xs sm:text-sm">
+              <span className="truncate px-4 py-4 text-right sm:px-5 sm:text-left">
                 {project.type}
               </span>
 
               {isHovered && (
                 <span
-                  className="pointer-events-none absolute h-1.5 w-1.5 rounded-full bg-accent"
-                  style={{ left: -14, top: "50%", transform: "translateY(-50%)" }}
+                  className="pointer-events-none absolute bottom-0 left-0 top-0 w-0.5 bg-[#ededed]"
                 />
               )}
             </RowTag>
@@ -112,7 +123,7 @@ export default function WorkTable() {
       </div>
 
       {filtered.length === 0 && (
-        <p className="py-16 text-center text-xs tracking-[0.15em] text-[#8a8a8a]">
+        <p className={`${VALUE} p-6 text-center`}>
           NO PROJECTS FOUND
         </p>
       )}

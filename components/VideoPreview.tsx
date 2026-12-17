@@ -1,6 +1,7 @@
 "use client";
 
 import { Project } from "@/data/projects";
+import VideoEmbed from "./VideoEmbed";
 
 interface VideoPreviewProps {
   project: Project;
@@ -12,35 +13,6 @@ interface VideoPreviewProps {
 
 const PREVIEW_WIDTH = 340;
 const PREVIEW_HEIGHT = 191;
-
-function buildVimeoSrc(videoId: string, hash?: string) {
-  const params = new URLSearchParams({
-    autoplay: "1",
-    muted: "1",
-    loop: "1",
-    background: "1",
-    byline: "0",
-    title: "0",
-    portrait: "0",
-    autopause: "0",
-  });
-  if (hash) params.set("h", hash);
-  return `https://player.vimeo.com/video/${videoId}?${params.toString()}`;
-}
-
-function buildYoutubeSrc(videoId: string) {
-  const params = new URLSearchParams({
-    autoplay: "1",
-    mute: "1",
-    loop: "1",
-    playlist: videoId,
-    controls: "0",
-    modestbranding: "1",
-    rel: "0",
-    playsinline: "1",
-  });
-  return `https://www.youtube.com/embed/${videoId}?${params.toString()}`;
-}
 
 export default function VideoPreview({
   project,
@@ -56,33 +28,30 @@ export default function VideoPreview({
     top: flipY ? y - PREVIEW_HEIGHT - 16 : y + 16,
   };
 
+  const hasVideo =
+    (project.provider === "vimeo" || project.provider === "youtube") &&
+    project.videoId;
+
   return (
     <div
-      className="pointer-events-none fixed z-50 overflow-hidden border border-accent/60 bg-black shadow-[0_0_0_1px_rgba(255,70,47,0.15),0_20px_60px_rgba(0,0,0,0.8)]"
+      className="pointer-events-none fixed z-50 overflow-hidden border-2 border-row-hover-bg bg-black shadow-[0_0_0_1px_rgba(255,41,22,0.2),0_20px_60px_rgba(0,0,0,0.8)]"
       style={style}
     >
-      {project.provider === "vimeo" && project.videoId ? (
-        <iframe
-          key={project.id}
-          src={buildVimeoSrc(project.videoId, project.videoHash)}
-          className="h-full w-full"
-          allow="autoplay; fullscreen"
+      {hasVideo ? (
+        <VideoEmbed
+          provider={project.provider}
+          videoId={project.videoId!}
+          videoHash={project.videoHash}
           title={project.title}
-        />
-      ) : project.provider === "youtube" && project.videoId ? (
-        <iframe
-          key={project.id}
-          src={buildYoutubeSrc(project.videoId)}
-          className="h-full w-full"
-          allow="autoplay; fullscreen"
-          title={project.title}
+          active
+          className="relative h-full w-full"
         />
       ) : (
         <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-black px-4 text-center">
-          <span className="font-[family-name:var(--font-vcr)] text-xs tracking-[0.2em] text-accent">
+          <span className="font-[family-name:var(--font-shippori)] text-xs font-bold tracking-[0.2em] text-row-hover-bg">
             NO PREVIEW
           </span>
-          <span className="font-[family-name:var(--font-vcr)] text-[11px] tracking-[0.05em] text-[#8a8a8a]">
+          <span className="font-[family-name:var(--font-shippori)] text-[11px] tracking-[0.05em] text-[#8a8a8a]">
             {project.externalUrl ? "click to view externally" : project.title}
           </span>
         </div>

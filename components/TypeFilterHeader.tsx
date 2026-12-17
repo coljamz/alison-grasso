@@ -30,15 +30,17 @@ export default function TypeFilterHeader({
   const options: (ProjectType | "All")[] = ["All", ...types];
 
   return (
-    <div ref={ref} className="relative inline-block">
+    <div ref={ref} className="relative inline-block font-[family-name:var(--font-shippori)]">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-1.5 text-[#ededed] hover:text-accent transition-colors"
+        aria-expanded={open}
+        aria-haspopup="listbox"
+        className="flex items-center gap-1.5 text-[#ededed] transition-opacity hover:opacity-70"
       >
         <span>TYPE</span>
         <span
-          className="text-[10px] transition-transform"
+          className="text-[9px] transition-transform"
           style={{ transform: open ? "rotate(180deg)" : "rotate(0deg)" }}
         >
           &#9662;
@@ -46,19 +48,24 @@ export default function TypeFilterHeader({
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full z-40 mt-2 w-44 border border-line bg-black py-1 shadow-[0_20px_40px_rgba(0,0,0,0.85)]">
+        <div
+          role="listbox"
+          className="absolute right-0 top-full z-40 mt-2 w-48 border border-[#ededed]/25 bg-black py-1 shadow-[0_20px_40px_rgba(0,0,0,0.6)]"
+        >
           {options.map((option) => (
             <button
               key={option}
               type="button"
+              role="option"
+              aria-selected={active === option}
               onClick={() => {
                 onChange(option);
                 setOpen(false);
               }}
-              className={`block w-full px-3 py-2 text-left text-xs tracking-[0.05em] transition-colors ${
+              className={`block w-full px-4 py-3 text-left text-[11px] tracking-[0.1em] transition-colors sm:text-xs ${
                 active === option
-                  ? "bg-accent/15 text-accent"
-                  : "text-[#ededed]/80 hover:bg-white/5 hover:text-accent"
+                  ? "text-[#ededed]"
+                  : "text-[#ededed]/60 hover:text-[#ededed]"
               }`}
             >
               {option === "All" ? "ALL" : option.toUpperCase()}

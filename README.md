@@ -19,7 +19,7 @@ Open [http://localhost:3000](http://localhost:3000) to view it.
 All 46 rows in [`data/projects.ts`](data/projects.ts) are real projects sourced directly from
 [alisongrasso.com](https://alisongrasso.com) (its Commercial, Films & Podcasts, and Etc
 sections), merged into one filterable list with four types: **Commercial**, **Documentary**,
-**Short Form**, and **Podcast**. Hovering a row plays a real, muted, looping preview of that
+**Films**, and **Podcast**. Hovering a row plays a real, muted, looping preview of that
 project's actual video (Vimeo or YouTube) directly from its source; a few entries only exist
 as external links (Spotify, Persona, personal sites) and show a static fallback instead.
 

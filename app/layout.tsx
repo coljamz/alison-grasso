@@ -1,23 +1,19 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { Shippori_Antique } from "next/font/google";
+import Providers from "@/components/Providers";
 import "./globals.css";
 
-const vcrOsdMono = localFont({
-  src: "../public/fonts/VCROSDMono.ttf",
-  variable: "--font-vcr",
-  display: "swap",
-});
-
-const chaumontScript = localFont({
-  src: "../public/fonts/ChaumontScript.otf",
-  variable: "--font-chaumont",
+const shipporiAntique = Shippori_Antique({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-shippori",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "Work \u2014 Alison Grasso",
   description:
-    "Selected editorial work by Alison Grasso: commercial, documentary, short form, and podcast.",
+    "Selected editorial work by Alison Grasso: commercial, documentary, films, and podcast.",
 };
 
 export default function RootLayout({
@@ -26,12 +22,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${vcrOsdMono.variable} ${chaumontScript.variable} h-full`}
-    >
+    <html lang="en" className={`${shipporiAntique.variable} h-full`}>
+      <head>
+        <link rel="preconnect" href="https://player.vimeo.com" />
+        <link rel="preconnect" href="https://i.vimeocdn.com" />
+        <link rel="preconnect" href="https://f.vimeocdn.com" />
+        <link rel="preconnect" href="https://www.youtube.com" />
+        <link rel="preconnect" href="https://i.ytimg.com" />
+        <link rel="dns-prefetch" href="https://vumbnail.com" />
+      </head>
       <body className="min-h-full bg-black text-[#ededed] antialiased">
-        {children}
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

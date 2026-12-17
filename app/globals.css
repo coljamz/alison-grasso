@@ -7,6 +7,22 @@
   --color-accent: #ff462f;
   --color-accent-dim: #ff462f33;
   --color-line: #2a2a2a;
+
+  /* Work table palette */
+  --color-row-bg: #ffe6d6;
+  --color-row-fg: #000000;
+  --color-row-hover-bg: #ff2916;
+  --color-row-hover-fg: #cbf400;
+
+  /* Menu overlay palette */
+  --color-menu-bg: #ff2916;
+  --color-menu-fg: #cbf400;
+
+  /* Transitions.dev — Text states swap */
+  --text-swap-dur: 150ms;
+  --text-swap-translate-y: 4px;
+  --text-swap-blur: 2px;
+  --text-swap-ease: ease-in-out;
 }
 
 @theme inline {
@@ -15,13 +31,24 @@
   --color-fg-dim: var(--color-fg-dim);
   --color-accent: var(--color-accent);
   --color-line: var(--color-line);
-  --font-vcr: var(--font-vcr);
-  --font-chaumont: var(--font-chaumont);
+  --color-row-bg: var(--color-row-bg);
+  --color-row-fg: var(--color-row-fg);
+  --color-row-hover-bg: var(--color-row-hover-bg);
+  --color-row-hover-fg: var(--color-row-hover-fg);
+  --color-menu-bg: var(--color-menu-bg);
+  --color-menu-fg: var(--color-menu-fg);
+  --font-shippori: var(--font-shippori);
 }
 
 html,
 body {
   background: var(--color-bg);
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
 }
 
 * {
@@ -29,7 +56,7 @@ body {
 }
 
 body {
-  font-family: var(--font-vcr), ui-monospace, monospace;
+  font-family: var(--font-shippori), serif;
 }
 
 ::selection {
@@ -37,8 +64,41 @@ body {
   color: #000;
 }
 
-a {
-  color: inherit;
+@layer base {
+  a {
+    color: inherit;
+  }
+}
+
+.t-text-swap {
+  display: inline-block;
+  transform: translateY(0);
+  filter: blur(0);
+  opacity: 1;
+  transition:
+    transform var(--text-swap-dur) var(--text-swap-ease),
+    filter var(--text-swap-dur) var(--text-swap-ease),
+    opacity var(--text-swap-dur) var(--text-swap-ease);
+  will-change: transform, filter, opacity;
+}
+
+.t-text-swap.is-exit {
+  transform: translateY(calc(var(--text-swap-translate-y) * -1));
+  filter: blur(var(--text-swap-blur));
+  opacity: 0;
+}
+
+.t-text-swap.is-enter-start {
+  transform: translateY(var(--text-swap-translate-y));
+  filter: blur(var(--text-swap-blur));
+  opacity: 0;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-text-swap {
+    transition: none !important;
+  }
 }
 
 /* Custom scrollbar to keep the dark, cinematic tone */

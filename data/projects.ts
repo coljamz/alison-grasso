@@ -1,6 +1,13 @@
-export type ProjectType = "Commercial" | "Documentary" | "Short Form" | "Podcast";
+export type ProjectType = "Commercial" | "Documentary" | "Films" | "Podcast";
 
 export type VideoProvider = "vimeo" | "youtube" | "none";
+
+export type ProjectPresentation = "commercial" | "film" | "trailer";
+
+export interface Laurel {
+  title: string;
+  detail?: string;
+}
 
 export interface Project {
   id: string;
@@ -13,6 +20,27 @@ export interface Project {
   videoId?: string;
   videoHash?: string;
   externalUrl?: string;
+  /** Commercial credits */
+  agency?: string;
+  /** Film / trailer credits */
+  cinematographer?: string;
+  blurb?: string;
+  laurels?: Laurel[];
+  /** Total runtime of the full film (shown on film + trailer sheets). */
+  runtime?: string;
+  /** When true, the embedded video is a trailer and `watchUrl` points to the full film. */
+  trailerOnly?: boolean;
+  presentation?: ProjectPresentation;
+  watchUrl?: string;
+  watchLabel?: string;
+  /** Filter / curation tags — e.g. 16:9, 9:16, 1:1 */
+  aspectRatio?: string;
+  /** Filter / curation tags — e.g. fashion, comedy, automotive */
+  genre?: string[];
+  /** Spot or piece length — e.g. :15, :30, :60, short, feature */
+  length?: string;
+  /** Additional filter tags — e.g. vertical, social, brand */
+  tags?: string[];
 }
 
 /**
@@ -26,6 +54,7 @@ export const projects: Project[] = [
     title: "Pacifico",
     client: "Pacifico",
     director: "Alina Montero",
+    agency: "Anomaly",
     type: "Commercial",
     description: "\u201CNot Just A Beer\u201D :30 \u2014 Pacifico is more than just a beer",
     provider: "vimeo",
@@ -259,14 +288,19 @@ export const projects: Project[] = [
     externalUrl: "https://kanbas.art/films",
   },
 
-  // Short Form
+  // Films
   {
     id: "wool-coat",
     title: "Wool Coat",
     client: "\u2014",
     director: "Megan Smith",
-    type: "Short Form",
-    description: "Narrative Short, TRT 14:34 \u2014 Winner, Spirit of Independence Short Film Festival",
+    type: "Films",
+    blurb:
+      "A narrative short about memory, distance, and the clothes we keep.",
+    runtime: "14:34",
+    laurels: [
+      { title: "Winner", detail: "Spirit of Independence Short Film Festival" },
+    ],
     provider: "vimeo",
     videoId: "992204467",
   },
@@ -275,8 +309,12 @@ export const projects: Project[] = [
     title: "Chambers Street",
     client: "\u2014",
     director: "Scott D Keenan",
-    type: "Short Form",
-    description: "Narrative Short, TRT 7:55 \u2014 Winner, Best Experimental Short, Hawaii Film Awards",
+    type: "Films",
+    blurb: "An experimental narrative short set in downtown New York.",
+    runtime: "7:55",
+    laurels: [
+      { title: "Best Experimental Short", detail: "Hawaii Film Awards" },
+    ],
     provider: "vimeo",
     videoId: "1111792650",
   },
@@ -285,7 +323,7 @@ export const projects: Project[] = [
     title: "Dear Country",
     client: "\u2014",
     director: "Jena Burchick",
-    type: "Short Form",
+    type: "Films",
     description: "Experimental Short, TRT 4:15",
     provider: "vimeo",
     videoId: "202067896",
@@ -295,7 +333,7 @@ export const projects: Project[] = [
     title: "Savasana",
     client: "\u2014",
     director: "Jenny Donnheiser",
-    type: "Short Form",
+    type: "Films",
     description: "Comedy Short",
     provider: "none",
     externalUrl: "https://savasanafilm.persona.co/",
@@ -305,7 +343,7 @@ export const projects: Project[] = [
     title: "Curious Case of the Inheritance",
     client: "\u2014",
     director: "Courtney Hopkins",
-    type: "Short Form",
+    type: "Films",
     description: "Narrative Short",
     provider: "none",
     externalUrl: "https://www.courtney-hopkins.com/the-curious-case-of-the-inheritance",
@@ -315,7 +353,7 @@ export const projects: Project[] = [
     title: "Home Coming",
     client: "\u2014",
     director: "Mei Tao",
-    type: "Short Form",
+    type: "Films",
     description: "A woman reconnects with her home state and herself",
     provider: "vimeo",
     videoId: "1055736895",
@@ -326,7 +364,7 @@ export const projects: Project[] = [
     title: "Volterre",
     client: "Volterre",
     director: "Mary Dauterman & Sarah Lloyd",
-    type: "Short Form",
+    type: "Films",
     description: "\u201CLost\u201D \u2014 There is nothing worse than losing your sunglasses",
     provider: "vimeo",
     videoId: "250904480",
@@ -336,18 +374,24 @@ export const projects: Project[] = [
     title: "School Ties",
     client: "\u2014",
     director: "Tory Rust",
-    type: "Short Form",
+    type: "Films",
     description: "You can be anyone you want on school picture day",
     provider: "vimeo",
     videoId: "1168975332",
   },
   {
     id: "hope-you-fail-trailer",
-    title: "Hope You Fail (Trailer)",
+    title: "Hope You Fail",
     client: "\u2014",
     director: "Alison Grasso",
-    type: "Short Form",
-    description: "Official Trailer \u2014 Illegal rainbow sprinkles throw a bakery owner into chaos",
+    type: "Films",
+    trailerOnly: true,
+    presentation: "trailer",
+    blurb:
+      "Illegal rainbow sprinkles throw a bakery owner into chaos in this documentary short.",
+    runtime: "20:01",
+    watchUrl: "https://vimeo.com/756727393",
+    watchLabel: "Watch full film on Vimeo",
     provider: "vimeo",
     videoId: "791482146",
   },
@@ -356,7 +400,7 @@ export const projects: Project[] = [
     title: "Marks of Majesty \u2014 Lyssette",
     client: "\u2014",
     director: "Julia Comita & Stephanie Francis",
-    type: "Short Form",
+    type: "Films",
     description: "Social Shorts \u2014 Breast cancer affects a diverse cross-section of people",
     provider: "vimeo",
     videoId: "871992410",
@@ -366,7 +410,7 @@ export const projects: Project[] = [
     title: "Letters From Upstate",
     client: "\u2014",
     director: "Mei Tao",
-    type: "Short Form",
+    type: "Films",
     description: "A woman takes a break from the city",
     provider: "vimeo",
     videoId: "1161558889",
@@ -376,7 +420,7 @@ export const projects: Project[] = [
     title: "The Strangers",
     client: "Cellotape Magazine",
     director: "Mei Tao",
-    type: "Short Form",
+    type: "Films",
     description: "Two young women have a lot in common",
     provider: "vimeo",
     videoId: "975323604",
@@ -386,7 +430,7 @@ export const projects: Project[] = [
     title: "Koya",
     client: "Rove",
     director: "Alison Grasso & Scott D Keenan",
-    type: "Short Form",
+    type: "Films",
     description: "\u201CRove Launch\u201D \u2014 Founder David Bronkie wants you to be able to do more but pack less",
     provider: "vimeo",
     videoId: "477644457",
@@ -396,7 +440,7 @@ export const projects: Project[] = [
     title: "Work",
     client: "\u2014",
     director: "Alison Grasso",
-    type: "Short Form",
+    type: "Films",
     description: "Archival and found footage paints a picture of work in America",
     provider: "vimeo",
     videoId: "638794981",
@@ -406,7 +450,7 @@ export const projects: Project[] = [
     title: "Men Getting Into Bathtubs",
     client: "\u2014",
     director: "Alison Grasso",
-    type: "Short Form",
+    type: "Films",
     description: "An investigative look into the question: is bath water too hot for testicles?",
     provider: "vimeo",
     videoId: "656477263",
@@ -417,7 +461,7 @@ export const projects: Project[] = [
     title: "Daydreaming a Nightmare",
     client: "Cellotape Magazine",
     director: "Mei Tao",
-    type: "Short Form",
+    type: "Films",
     description: "A young woman reflects on a dream",
     provider: "vimeo",
     videoId: "1006343403",
@@ -427,7 +471,7 @@ export const projects: Project[] = [
     title: "Ralph Lauren",
     client: "Ralph Lauren",
     director: "Scott Keenan",
-    type: "Short Form",
+    type: "Films",
     description: "\u201CWinter Olympics 2026\u201D \u2014 Docu-style videos featuring the best of Team USA",
     provider: "vimeo",
     videoId: "1151268196",
@@ -438,7 +482,7 @@ export const projects: Project[] = [
     title: "Juice Beauty",
     client: "Juice Beauty",
     director: "Julia Comita",
-    type: "Short Form",
+    type: "Films",
     description: "\u201CWinter 2024\u201D \u2014 Product videos for skin care brand Juice",
     provider: "vimeo",
     videoId: "1021122241",
@@ -449,7 +493,7 @@ export const projects: Project[] = [
     title: "Supergoop",
     client: "Supergoop",
     director: "Julia Comita",
-    type: "Short Form",
+    type: "Films",
     description: "\u201CFall 2025\u201D \u2014 Product videos for the Supergoop line",
     provider: "vimeo",
     videoId: "1140074241",
@@ -460,7 +504,7 @@ export const projects: Project[] = [
     title: "Maison Simons",
     client: "Maison Simons",
     director: "Mei Tao",
-    type: "Short Form",
+    type: "Films",
     description: "\u201CSpring 2025\u201D \u2014 The social component of the full campaign",
     provider: "vimeo",
     videoId: "1109999773",
@@ -504,6 +548,52 @@ export const projects: Project[] = [
 export const projectTypes: ProjectType[] = [
   "Commercial",
   "Documentary",
-  "Short Form",
+  "Films",
   "Podcast",
 ];
+
+/** Alison's homepage sizzle reel (real, public "AG_LandingSizzle" embed from alisongrasso.com). */
+export const sizzleReel = {
+  provider: "vimeo" as const,
+  videoId: "1164801415",
+};
+
+/**
+ * Curated pick for the homepage grid. Random for now, spanning Commercial,
+ * Documentary, and Films (Podcast entries have no embeddable video).
+ * Easy to swap out later.
+ */
+export const homepagePickIds = [
+  "pacifico",
+  "brilliant-earth",
+  "hope-you-fail",
+  "beyond-the-divide",
+  "wool-coat",
+  "koya",
+];
+
+export function getProjectById(id: string): Project | undefined {
+  return projects.find((p) => p.id === id);
+}
+
+export function projectHref(project: Project): string | undefined {
+  if (project.externalUrl) return project.externalUrl;
+  if (project.provider === "vimeo" && project.videoId) {
+    return `https://vimeo.com/${project.videoId}`;
+  }
+  if (project.provider === "youtube" && project.videoId) {
+    return `https://youtu.be/${project.videoId}`;
+  }
+  return undefined;
+}
+
+export function hasPlayableVideo(project: Project): boolean {
+  return (
+    (project.provider === "vimeo" || project.provider === "youtube") &&
+    !!project.videoId
+  );
+}
+
+export function hasLightbox(project: Project): boolean {
+  return hasPlayableVideo(project) || !!project.externalUrl || !!project.watchUrl;
+}
